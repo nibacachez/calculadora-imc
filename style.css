@@ -1,0 +1,385 @@
+/* ============================================
+   CALCULADORA IMC - ESTILOS EXTERNOS
+   Archivo: style.css
+   Descripción: Contiene todos los estilos visuales
+   de la calculadora. Organizado por secciones
+   para facilitar mantenimiento.
+   ============================================ */
+
+/* ============================================
+   ESTILOS GLOBALES Y RESET
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contenedor-principal {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+}
+
+/* ============================================
+   ENCABEZADO Y TÍTULOS
+   ============================================ */
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.encabezado h1 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.encabezado p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* ============================================
+   FORMULARIO Y CAMPOS DE ENTRADA
+   ============================================ */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.grupo-entrada {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+input.input-error {
+    border-color: #e74c3c;
+    background-color: #ffe6e6;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+
+button {
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Botones secundarios (Limpiar, Ver Historial) */
+button.secundario {
+    flex: 1;
+    background: #f5f5f5;
+    color: #333;
+    border: 2px solid #e0e0e0;
+}
+
+button.secundario:hover {
+    background: #e0e0e0;
+}
+
+/* ============================================
+   SECCIÓN DE RESULTADOS
+   ============================================ */
+
+.resultado {
+    display: none;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: slideIn 0.5s ease;
+}
+
+.resultado.visible {
+    display: block;
+}
+
+/* Animación de aparición */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   CLASIFICACIÓN: COLORES Y ESTILOS
+   Los colores varían según la clasificación
+   ======================================== */
+
+/* Clasificación: Bajo Peso (< 18.5) - Azul */
+.resultado.bajo-peso {
+    background-color: #e3f2fd;
+    border-left: 5px solid #2196f3;
+}
+
+.resultado.bajo-peso h2,
+.resultado.bajo-peso .imc-valor {
+    color: #2196f3;
+}
+
+/* Clasificación: Normal (18.5 - 24.9) - Verde */
+.resultado.normal {
+    background-color: #e8f5e9;
+    border-left: 5px solid #4caf50;
+}
+
+.resultado.normal h2,
+.resultado.normal .imc-valor {
+    color: #4caf50;
+}
+
+/* Clasificación: Sobrepeso (25 - 29.9) - Naranja */
+.resultado.sobrepeso {
+    background-color: #fff3e0;
+    border-left: 5px solid #ff9800;
+}
+
+.resultado.sobrepeso h2,
+.resultado.sobrepeso .imc-valor {
+    color: #ff9800;
+}
+
+/* Clasificación: Obesidad (≥ 30) - Rojo */
+.resultado.obesidad {
+    background-color: #ffebee;
+    border-left: 5px solid #f44336;
+}
+
+.resultado.obesidad h2,
+.resultado.obesidad .imc-valor {
+    color: #f44336;
+}
+
+/* Estilos de texto dentro del resultado */
+.resultado h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.imc-valor {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.clasificacion {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.consejo {
+    font-size: 14px;
+    color: #666;
+    margin-top: 15px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ============================================
+   MENSAJE DE ERROR
+   ============================================ */
+
+.error {
+    display: none;
+    background-color: #ffebee;
+    border: 2px solid #f44336;
+    color: #c62828;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.error.visible {
+    display: block;
+}
+
+/* ============================================
+   CONTROLES (Grupo de botones)
+   ============================================ */
+
+.controles {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* ============================================
+   SECCIÓN DE HISTORIAL
+   ============================================ */
+
+.historial-seccion {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.historial-seccion h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.historial-lista {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.historial-lista.vacia {
+    color: #999;
+    text-align: center;
+    font-size: 14px;
+    padding: 20px;
+}
+
+/* Cada item en el historial */
+.item-historial {
+    padding: 10px;
+    background: white;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border-left: 4px solid #667eea;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-historial:last-child {
+    margin-bottom: 0;
+}
+
+.item-historial span:first-child {
+    font-weight: 600;
+    color: #333;
+}
+
+.item-historial span:last-child {
+    color: #999;
+    font-size: 12px;
+}
+
+/* ============================================
+   SECCIÓN DE REFLEXIÓN SOBRE IA
+   ============================================ */
+
+.reflexion-ia {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f0f4ff;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.reflexion-ia h3 {
+    color: #333;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.reflexion-ia p {
+    color: #666;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.reflexion-ia p:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================
+   DISEÑO RESPONSIVO
+   Adaptación para pantallas pequeñas
+   ============================================ */
+
+@media (max-width: 480px) {
+    .contenedor-principal {
+        padding: 25px;
+    }
+
+    .encabezado h1 {
+        font-size: 24px;
+    }
+
+    .imc-valor {
+        font-size: 36px;
+    }
+
+    .controles {
+        flex-direction: column;
+    }
+
+    button.secundario {
+        flex: none;
+    }
+}

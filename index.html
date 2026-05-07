@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC - Clínica Salud</title>
+    <!-- Enlace a estilos externos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        
+        <!-- ========================================
+             ENCABEZADO
+             ======================================== -->
+        <div class="encabezado">
+            <h1>📊 Calculadora de IMC</h1>
+            <p>Calcula tu Índice de Masa Corporal de forma rápida y sencilla</p>
+        </div>
+
+        <!-- ========================================
+             MENSAJE DE ERROR
+             ======================================== -->
+        <div class="error" id="mensajeError" role="alert" aria-live="polite"></div>
+
+        <!-- ========================================
+             FORMULARIO PRINCIPAL
+             Nota: Incluye validación en tiempo real con oninput
+             ======================================== -->
+        <form class="formulario" id="formulario" onsubmit="manejarEnvio(event)">
+            
+            <!-- Campo: Peso (kg) -->
+            <div class="grupo-entrada">
+                <label for="peso">Peso (kg)</label>
+                <input 
+                    type="number" 
+                    id="peso" 
+                    placeholder="Ej: 70.5"
+                    step="0.1"
+                    min="0"
+                    oninput="validarEnTiempoReal()"
+                    aria-describedby="ayuda-peso"
+                    required
+                >
+                <small id="ayuda-peso" style="color: #999; font-size: 12px; margin-top: 4px;">Entre 20 y 300 kg</small>
+            </div>
+
+            <!-- Campo: Altura (metros) -->
+            <div class="grupo-entrada">
+                <label for="altura">Altura (metros)</label>
+                <input 
+                    type="number" 
+                    id="altura" 
+                    placeholder="Ej: 1.75"
+                    step="0.01"
+                    min="0"
+                    oninput="validarEnTiempoReal()"
+                    aria-describedby="ayuda-altura"
+                    required
+                >
+                <small id="ayuda-altura" style="color: #999; font-size: 12px; margin-top: 4px;">Entre 0.5 y 2.5 metros</small>
+            </div>
+
+            <!-- Botón Calcular -->
+            <button type="submit" id="btnCalcular">Calcular IMC</button>
+        </form>
+
+        <!-- ========================================
+             SECCIÓN DE RESULTADO
+             ======================================== -->
+        <div class="resultado" id="resultado" role="status" aria-live="polite">
+            <h2 id="clasificacionTexto">Normal</h2>
+            <div class="imc-valor" id="imcValor">0.00</div>
+            <div class="clasificacion" id="clasificacionDetalle">Peso normal</div>
+            <div class="consejo" id="consejo">Mantén un estilo de vida saludable</div>
+        </div>
+
+        <!-- ========================================
+             CONTROLES (Limpiar e Historial)
+             ======================================== -->
+        <div class="controles">
+            <button type="button" class="secundario" id="btnLimpiar" onclick="limpiarCampos()">
+                🗑️ Limpiar
+            </button>
+            <button type="button" class="secundario" id="btnHistorial" onclick="toggleHistorial()">
+                📋 Ver Historial
+            </button>
+        </div>
+
+        <!-- ========================================
+             SECCIÓN DE HISTORIAL
+             ======================================== -->
+        <div class="historial-seccion" id="historialSeccion" style="display: none;">
+            <h3>Historial de Cálculos</h3>
+            <div class="historial-lista" id="historialLista">
+                <div class="historial-lista vacia">Sin registros aún</div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!-- ============================================
+     PARTE REFLEXIVA SOBRE EL USO DE IA
+     ============================================
+
+Sugerencia entregada por la IA:
+La inteligencia artificial me sugirió separar el proyecto en tres archivos (index.html, style.css y script.js) para mejorar la organización del código y facilitar su mantenimiento. Además, recomendó implementar validaciones más robustas para asegurar que los campos ingresados sean numéricos y positivos, evitando errores comunes en el cálculo del IMC.
+
+¿La apliqué? ¿Por qué?
+Sí, apliqué estas sugerencias porque me permitieron tener un proyecto más ordenado, profesional y fácil de escalar. La separación en archivos mejora la legibilidad y la colaboración, mientras que las validaciones adicionales garantizan que la aplicación funcione correctamente en diferentes escenarios de uso.
+
+Ventaja de usar IA:
+La principal ventaja de utilizar IA en el desarrollo es la rapidez para generar código funcional y recibir recomendaciones de buenas prácticas. Esto me ahorra tiempo y me permite enfocarme en la lógica del problema en lugar de detalles técnicos menores. También me ayuda a detectar posibles errores antes de que ocurran.
+
+Riesgo de usar IA:
+El riesgo es depender demasiado de la herramienta y no comprender completamente el código generado. Esto puede dificultar la corrección de errores o la adaptación a nuevos requisitos si no se tiene un entendimiento sólido de la programación. Por eso es importante usar la IA como apoyo, pero siempre revisar y comprender el resultado final.
+
+Conclusión:
+La IA fue un apoyo valioso en este proyecto, pero la responsabilidad de validar, adaptar y reflexionar sobre el código sigue siendo mía como estudiante y futuro profesional.
+-->
